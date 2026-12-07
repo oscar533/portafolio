@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #030308;
+    color: #f8fafc;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Gradiente característico futurista (magenta -> rosa suave -> violeta eléctrico) */
+.text-neon-gradient {
+  background: linear-gradient(90deg, #ff3bff 0%, #ecbfbf 38%, #5c24ff 76%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botón píldora con borde degradado neón */
+.neon-pill-btn {
+  position: relative;
+  border-radius: 9999px;
+  background: linear-gradient(#06060f, #06060f) padding-box,
+    linear-gradient(90deg, #ff3bff, #5c24ff, #38bdf8) border-box;
+  border: 1.5px solid transparent;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.neon-pill-btn:hover {
+  box-shadow: 0 0 28px rgba(255, 59, 255, 0.38), 0 0 48px rgba(92, 36, 255, 0.25);
+}
+
+/* Panel glassmorphism futurista */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(20, 18, 38, 0.72), rgba(8, 8, 18, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+/* Animaciones orgánicas de flotación y pulso neón */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 14 10;
+  animation: dashFlow 4s linear infinite;
+}
+
+/* Campo interactivo que se eleva y brilla al enfocar o pasar el cursor */
+.interactive-field {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease,
+    box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.interactive-field:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.55);
+}
+
+.interactive-field:focus,
+.interactive-field:focus-within {
+  transform: translateY(-3px) scale(1.01);
+  border-color: #ff3bff;
+  box-shadow: 0 0 0 1px rgba(255, 59, 255, 0.45), 0 12px 32px -8px rgba(92, 36, 255, 0.45);
+}
+
+/* Contenido Markdown en casos de estudio */
+.prose-orbis h2 {
+  @apply text-xl font-bold tracking-tight text-white mt-8 mb-3;
+}
+
+.prose-orbis h3 {
+  @apply text-base font-semibold text-indigo-200 mt-6 mb-2;
+}
+
+.prose-orbis p {
+  @apply text-sm sm:text-[15px] leading-relaxed text-slate-300 mb-4;
+}
+
+.prose-orbis ul {
+  @apply list-disc pl-5 space-y-2 mb-5 text-sm sm:text-[15px] text-slate-300;
+}
+
+.prose-orbis li strong {
+  @apply text-white font-semibold;
+}
+
+.prose-orbis code {
+  @apply px-1.5 py-0.5 rounded-md bg-[#5C24FF]/25 text-fuchsia-300 text-xs font-mono border border-fuchsia-500/20;
+}
