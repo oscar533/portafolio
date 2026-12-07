@@ -1,30 +1,35 @@
 ---
 titulo: "ORBIS • Clínica Dental"
-subtitulo: "Agenda de citas, expediente de pacientes, odontograma y control de tratamientos"
-resumen: "Próximo vertical dentro de la plataforma multi-empresa ORBIS: diseñado para clínicas dentales reutilizando el mismo núcleo de seguridad RBAC, diseño minimalista y arquitectura modular."
+subtitulo: "Calendario semanal tipo Teams con recordatorios, expedientes clínicos, odontograma interactivo y cobros en Quetzales"
+resumen: "Módulo completo para clínicas dentales integrado en el monolito modular ORBIS: agenda visual por hora con prevención de traslapes, recordatorios por WhatsApp/Correo/.ics, odontograma FDI de 32 piezas, abonos y Plan PDF."
 categoria: "Salud & Clínicas"
-estado: "En desarrollo"
+estado: "Demo disponible"
 anio: "2026"
 orden: 3
-destacado: false
+destacado: true
 accentColor: "#0EA5E9"
-stack: ["NestJS", "Prisma ORM", "PostgreSQL 16", "React 18", "ORBIS UI Kit"]
+stack: ["NestJS", "Prisma ORM", "PostgreSQL 16", "React 18", "ORBIS UI Kit", "Calendario .ics"]
 repoUrl: "https://github.com/oscar533/orbis"
 metricas:
-  - label: "Reutilización"
-    valor: "100% ORBIS Core"
-  - label: "Enfoque"
-    valor: "Clínicas PYME"
-  - label: "Estado"
-    valor: "Fase 2"
+  - label: "Agenda Visual"
+    valor: "Semanal tipo Teams"
+  - label: "Odontograma"
+    valor: "32 piezas FDI"
+  - label: "Recordatorios"
+    valor: "WhatsApp / Mail / .ics"
 ---
 
-## Visión del módulo
+## El reto
 
-Demostrar la escalabilidad del monolito modular **ORBIS** integrando una industria completamente distinta sobre la misma base de autenticación, permisos y componentes visuales.
+Las clínicas odontológicas suelen gestionar citas en cuadernos o mensajería dispersa, perdiendo trazabilidad de alergias, piezas tratadas, saldos pendientes y recordatorios oportunos para sus pacientes.
 
-### Alcance planificado
+## La solución en ORBIS
 
-- **Gestión de pacientes:** ficha clínica, alergias, antecedentes médicos e historial de visitas.
-- **Agenda de citas por odontólogo:** control de horarios sin traslapes reutilizando el patrón transaccional de reservas.
-- **Planes de tratamiento y cobros:** presupuestos detallados por pieza/procedimiento en Quetzales (`Q`) y control de pagos parciales.
+Construí el **Módulo de Clínica Dental** reutilizando el núcleo multi-empresa, permisos RBAC y sistema de diseño de **ORBIS**:
+
+### Funcionalidades implementadas
+
+- **Calendario semanal visual tipo Microsoft Teams:** cuadrícula horaria de lunes a sábado con línea de hora actual, creación directa al hacer clic en cualquier espacio libre y validación ACID en PostgreSQL para impedir traslapes.
+- **Recordatorios integrados:** envío en un clic por **WhatsApp**, **Correo** o descarga de invitación **`.ics`** con alarma de 30 minutos (compatible con Teams, Outlook y Google Calendar), registrando el envío en base de datos.
+- **Expedientes de pacientes:** historial clínico, DPI, teléfono y alertas visuales destacadas de alergias (penicilina, látex, anestesia).
+- **Odontograma interactivo y cobros en Quetzales (`Q`):** selección visual de las 32 piezas dentales, registro de diagnósticos/procedimientos, control de abonos parciales y generación de **Plan de Tratamiento en PDF**.
