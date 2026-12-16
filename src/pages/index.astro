@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FuturisticHero from '../components/FuturisticHero.tsx';
+import OrbisWorldShowcase from '../components/OrbisWorldShowcase.tsx';
 import ProjectFilterGrid, { type ProjectSummary } from '../components/ProjectFilterGrid.tsx';
 import InteractiveCapabilities from '../components/InteractiveCapabilities.tsx';
 import InteractiveContactForm from '../components/InteractiveContactForm.tsx';
@@ -54,6 +55,9 @@ const capacidades = [
 >
   <!-- HERO FUTURISTA INTERACTIVO -->
   <FuturisticHero client:load email={SITE.email} />
+
+  <!-- ESCENA INTERACTIVA GSAP: MANO ROBÓTICA + MUNDO Y SISTEMAS ORBIS -->
+  <OrbisWorldShowcase client:load />
 
   <!-- PROYECTOS (Tarjetas 3D + Filtros y búsqueda reactiva) -->
   <section id="proyectos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
