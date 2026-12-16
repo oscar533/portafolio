@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 
 export interface ProjectSummary {
   id: string;
@@ -118,18 +118,6 @@ function TiltProjectCard({ p }: { p: ProjectSummary }) {
           Ver caso de estudio
           <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </a>
-
-        {p.repoUrl && (
-          <a
-            href={p.repoUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 hover:text-cyan-300 transition-colors"
-          >
-            Código
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        )}
       </div>
     </article>
   );
